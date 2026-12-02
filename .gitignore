@@ -1,4 +1,4 @@
-# original photos stay local: camera formats are ignored, except the photo layer
+# original photos stay local: camera formats are ignored, except the prepared layers
 IMG_*
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
@@ -7,7 +7,7 @@ IMG_*
 *.[tT][iI][fF]
 *.[tT][iI][fF][fF]
 *.[wW][eE][bB][pP]
-!/eyes.jpg
+!/fable/eyes.jpg
 # LaTeX and Python leftovers
 *.aux
 *.log

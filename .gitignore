@@ -8,6 +8,8 @@ IMG_*
 *.[tT][iI][fF][fF]
 *.[wW][eE][bB][pP]
 !/fable/eyes.jpg
+!/astra/assets/wood.jpg
+!/astra/assets/green-ink.jpg
 # LaTeX and Python leftovers
 *.aux
 *.log

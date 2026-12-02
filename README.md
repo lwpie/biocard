@@ -1,3 +1,13 @@
+# Astra
+
+lwpie 的彩色木纹版 Enlightened Bio Card。卡面以原照中的门沿为界，绿色阵营徽记叠印在木纹上。
+
+<img src="astra/output/lwpie-enlightened-woodgrain-v5.png" width="300" alt="白猫从浅色木门后探头，木纹上印有绿色 Enlightened 徽记">
+
+[高清 PNG](astra/output/lwpie-enlightened-woodgrain-v5.png) · [印刷 PDF](astra/output/lwpie-enlightened-woodgrain-v5-print.pdf) · [源文件与构建说明](astra/README.md)
+
+---
+
 # Gaze
 
 lwpie 的 Ingress Enlightened Bio Card。

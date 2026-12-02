@@ -8,6 +8,9 @@ IMG_*
 *.[tT][iI][fF][fF]
 *.[wW][eE][bB][pP]
 !/eyes.jpg
+# Color-graded wood layers used by the Astra card
+!/astra/assets/wood.jpg
+!/astra/assets/green-ink.jpg
 # LaTeX and Python leftovers
 *.aux
 *.log

@@ -1,0 +1,116 @@
+% Ingress Enlightened bio card -- "Gaze"
+%
+% The close-up photo is cropped down to two eyes. It has no top edge: the
+% picture comes out of the card's own black and ends in one hard line. The
+% codename stands across that line and changes colour where it crosses.
+% Black, a bone white and one green: the irises and the emblem.
+%
+% Trim 63 x 88 mm, 3 mm bleed (page 69 x 94 mm). Build with ./build.sh.
+\documentclass{article}
+\usepackage[paperwidth=69mm,paperheight=94mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- Content ---------------------------------------------------------------
+\newcommand{\CallSign}{BD1FID}
+\newcommand{\Since}{2018}
+% The codename is spelled out with its kerns under Type below.
+
+% ---- Colour ----------------------------------------------------------------
+% night and bone are also the black and the white of the photo (NIGHT and
+% BONE in make-eyes.py): keep them in step.
+\definecolor{night}{HTML}{0B0E0C}
+\definecolor{bone}{HTML}{ECEAE0}
+\definecolor{enl}{HTML}{03DC03}
+\colorlet{muted}{bone!58!night}      % labels
+
+% ---- Type ------------------------------------------------------------------
+% Martian Mono (SIL Open Font License, fonts/OFL-MartianMono.txt), three static
+% cuts of the SemiCondensed width: ExtraBold for the codename, Bold for the
+% small labels (so their strokes hold in print) and Medium for the values.
+% The codename is spaced by hand, with an explicit kern for every pair, in em
+% (the face is monospaced and has no kerning of its own).
+\newfontface\NameFace{MartianMono-SemiCondensedExtraBold.ttf}[Path=fonts/]
+\newfontface\LabelFace{MartianMono-SemiCondensedBold.ttf}[Path=fonts/, LetterSpace=3]
+\newfontface\ValueFace{MartianMono-SemiCondensedMedium.ttf}[Path=fonts/, LetterSpace=3]
+\newcommand{\NameSize}{48.61}        % pt: the word is 52 mm wide, margin to margin
+\newcommand{\NameStyle}{\NameFace\fontsize{\NameSize pt}{\NameSize pt}\selectfont}
+\newcommand{\ValueSize}{10.2}        % pt
+\newcommand{\LabelSize}{6.68}        % pt: 0.655 of the values, so the ink of CALL SIGN is as wide as that of BD1FID
+                                     % (the letterspacing is not added to the word space)
+\newcommand{\LabelStyle}{\LabelFace\fontsize{\LabelSize pt}{\LabelSize pt}\selectfont\color{muted}}
+\newcommand{\ValueStyle}{\ValueFace\fontsize{\ValueSize pt}{\ValueSize pt}\selectfont\color{bone}}
+\newcommand{\CodenameHead}{l\kern-0.0190em w\kern0.0149em p\kern-0.0505em i\kern-0.0162em }
+\newcommand{\Codename}{\CodenameHead e}
+\newlength{\eAt}                     % from the origin of the l to the origin of the e
+\newlength{\NameEm}                     % one em of the codename
+
+\input{enl-glyph.tex}
+
+% ---- Layout (mm, origin at the top-left corner of the trimmed card) --------
+\newcommand{\Cut}{44}                % the picture's hard lower edge; eyes.jpg is 69 x 47 mm above it
+\newcommand{\CutAt}{0.375}          % height in the letters, in em, where the cut crosses: the top of the e's bar
+                                     % (the bone sliver inside the e, below, assumes this value)
+\newcommand{\xName}{4.03}            % origin of the l; its ink starts at the 5.5 mm margin
+\newcommand{\yValue}{82.51}          % baseline of the values: they stand on the 5.5 mm margin
+\newcommand{\xSince}{27.22}          % left edge of the second column
+\newcommand{\EmblemH}{15.8}          % height of the emblem: it is as wide as the e of the codename above it (9.28 mm)
+
+\begin{document}
+\settowidth{\eAt}{\NameStyle\CodenameHead}%
+\setlength{\NameEm}{\NameSize pt}%
+\special{pdf:put @thispage << /TrimBox [8.504 8.504 187.087 257.953] /BleedBox [0 0 195.59 266.457] >>}%
+\begin{tikzpicture}[remember picture, overlay,
+    shift={(current page.north west)}, x=1mm, y=-1mm, shift={(3,3)},
+    every node/.style={inner sep=0pt, outer sep=0pt}]
+  % baseline of the codename, so that the cut crosses the letters at \CutAt
+  \pgfmathsetmacro{\yName}{\Cut + \CutAt*\NameEm/1mm}
+
+  \fill[night] (-3,-3) rectangle (66,91);
+
+  % The picture
+  \node[anchor=south west] at (-3,\Cut) {\includegraphics[width=69mm]{eyes.jpg}};
+
+  % Codename: night where it lies on the picture ...
+  \begin{scope}
+    \clip (-3,-3) rectangle (66,\Cut);
+    \node[anchor=base west] at (\xName,\yName) {\NameStyle\color{night}\Codename};
+  \end{scope}
+  % ... and bone below it. Here the l stands on a right foot only: with the
+  % font's full slab foot it could be read as a 1, so the left half of the
+  % foot is left out (a hole in the clip, up to the left edge of the stem at 0.252 em).
+  \begin{scope}[even odd rule]
+    \clip (-3,\Cut) rectangle (66,91)
+          (\xName,\Cut) rectangle ({\xName*1mm+0.252*\NameEm},\yName+0.3);
+    \node[anchor=base west] at (\xName,\yName) {\NameStyle\color{bone}\Codename};
+  \end{scope}
+  % The cut runs along the top of the e's bar, so inside the eye of the e the
+  % picture meets bone with no letter above it. A sliver of bone across that
+  % join (the width of the eye, 0.233 to 0.431 em) keeps a renderer from
+  % letting a hairline of the ground through.
+  \fill[bone] ({\xName*1mm+\eAt+0.233*\NameEm},\Cut-0.04) rectangle ({\xName*1mm+\eAt+0.431*\NameEm},\Cut+0.2);
+
+  % Fields: the left column starts at the margin, the right one under the
+  % descender of the p. Each line is moved left by the side bearing of its
+  % first letter (C 0.053, S 0.058 em of the labels; B 0.103, 2 0.077 em of the
+  % values), so the ink of both lines starts on the same edge. The labels sit
+  % 0.422 em of the values above the values' cap height (0.8 em).
+  \pgfmathsetmacro{\LabelEm}{\LabelSize*25.4/72.27}     % one em in mm
+  \pgfmathsetmacro{\ValueEm}{\ValueSize*25.4/72.27}
+  \pgfmathsetmacro{\yLabel}{\yValue - 1.222*\ValueEm}
+  \node[anchor=base west] at ({5.5-0.053*\LabelEm},\yLabel) {\LabelStyle CALL SIGN};
+  \node[anchor=base west] at ({5.5-0.103*\ValueEm},\yValue) {\ValueStyle\CallSign};
+  \node[anchor=base west] at ({\xSince-0.058*\LabelEm},\yLabel) {\LabelStyle SINCE};
+  \node[anchor=base west] at ({\xSince-0.077*\ValueEm},\yValue) {\ValueStyle\Since};
+
+  % Faction emblem: its right edge is on the margin and it stands on the
+  % values' baseline, the point of its foot 0.2 mm below it (a point has to
+  % overshoot the line to look as if it stood on it)
+  \begin{scope}[shift={(57.5-0.5875*\EmblemH/2,\yValue+0.2-\EmblemH/2)}, scale=\EmblemH, fill=enl]
+    \EnlGlyph
+  \end{scope}
+\end{tikzpicture}
+\end{document}
